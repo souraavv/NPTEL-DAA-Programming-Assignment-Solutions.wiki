@@ -1,9 +1,8 @@
 
-**Problem: Book Cartons**
+# **Problem: Book Cartons**
 
 
-**Prerequisite:** Binary Search + Greedy.
-
+## **Prerequisite:** Binary Search + Greedy.
 
 
 **Problem Statement: Given m cartons and each containing some bi books.We have to assign them to k students such that the student who got the maximum books that maximum value is the minimum possible in all possible valid allocation of books. Maybe this statement is confusing at first glance. Let me go through an example.**
@@ -125,7 +124,7 @@ have allocate no more than the sum of all books in all cartons so that is the up
 
 ***
 
-**Code:**
+## **Code:**
 
     #include <bits/stdc++.h>
     using namespace std;
