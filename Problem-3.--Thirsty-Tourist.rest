@@ -10,12 +10,10 @@ Case 1). The j liter which is present at the ith shop may be carried forward fro
          
           because if we have j + (dist[i] - dist[i - 1]) liter of water at the shop i - 1 then we can left with j liter of water at ith shop.
 
-          and since by definition dp[i - 1][j + dist[i] - dist[i - 1]] is the minimum possible cost to have j + dist[i] - dist[i - 1] liter of water 
-
-          at the i - 1 th shop
+          and since by definition dp[i - 1][j + dist[i] - dist[i - 1]] is the minimum possible cost to have j + dist[i] - dist[i - 1] liter of water at 
+          the i - 1 th shop
 
           But this case may or may not be feasible as the capacity c can easily be less than < (j + dist[i] - dist[i - 1]) which is the amount of
-  
           water we want to be present at i - 1 shop.  So we have to go with another case.
 
 Case 2). If we are not able to bring j liter from the any of {0, 1, ... i - 1} because of capacity barrier.
@@ -25,7 +23,6 @@ Case 2). If we are not able to bring j liter from the any of {0, 1, ... i - 1} b
          **dp[i][j] = min(dp[i][j], dp[i - 1][dist[i] - dist[i - 1]] + j * cost[i]);**
 
          here we are starting at the i - 1 th shop and carrying exactly the water that is required i.e dist[i] - dist[i - 1] and endup with 0 liter of
- 
          water at the ith shop and buy the remaining j liter at the current shop i.e i that's why we add the j * cost[i];
 
          But is this the last case ? No it's not. If we can't end with carrying exactly j liter from any of {0, 1, ... , i - 1} shop 
@@ -33,7 +30,6 @@ Case 2). If we are not able to bring j liter from the any of {0, 1, ... i - 1} b
 Case 3). 
 
          Can't we end with any lesser that j i.e{ 1, 2, ... , j - 1} liter and remaining {j - 1, j - 2, .... 1 } [pairwise with first list] we can 
-
          purchase on the ith shop itself.
 
          so what we can do here 
