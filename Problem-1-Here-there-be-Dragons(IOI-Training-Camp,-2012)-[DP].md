@@ -103,7 +103,7 @@ So we iterate from dragon no. k to the last dragon if it is the last dragon to k
     cout << ans << "\n";
 
     Complexity: 
-Time complexity:  O( k * d2 )  
+Time complexity:  O( k * d * d )  
     Space Complexity : O(k*d)
 
 ## **Code**
