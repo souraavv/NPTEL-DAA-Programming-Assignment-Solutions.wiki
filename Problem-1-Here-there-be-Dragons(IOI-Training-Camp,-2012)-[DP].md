@@ -60,7 +60,7 @@ d: Total dragon, k = total to kill.
 
 
 
-Because if you visit d-k+2 th dragon as the 1st then  you are left with k-2 dragon available and we have to kill still k-1 so not possible. So no need to compute unnecessarily.
+Because if you visit d-k+2 th dragon as the 1st then you are left with k-2 dragon available and we have to still kill k-1 so not possible. So no need to compute unnecessarily.
 
 
 For i = 2 to k 
@@ -85,7 +85,7 @@ See line 2. For each dragon j if it is the ith one to visit then we have to look
 
 To know the answers for dp[i][j] we need to look at all the dragons who are killed as the i-1 dragon. 
 
-So find the minimum. That’s what the line 4 to 7 is doing and we fill the temp_ans to dp[i][j].
+To find the minimum. That’s what line 4 to 7 is doing and we fill the temp_ans to dp[i][j].
 
 
 And finally what is the answer? We must have to kill k dragon
@@ -151,12 +151,12 @@ Time complexity:  O( k * d2 )
      
         for(int i = 2; i <= k; ++i){
             for(int j = i; j <= d; ++j){
-                int val = inf;
+                int temp = inf;
                 for(int p = j - 1; p >= 1; --p){
                         if(dp[i - 1][p] && temp > dist[p][j] + dp[i - 1][p])
-                            val = dist[p][j] + dp[i - 1][p];
+                            temp = dist[p][j] + dp[i - 1][p];
                 }
-                dp[i][j] = val;
+                dp[i][j] = temp;
             }
         }
         
