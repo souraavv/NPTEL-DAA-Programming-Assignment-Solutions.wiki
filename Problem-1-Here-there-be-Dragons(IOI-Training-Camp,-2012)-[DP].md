@@ -3,9 +3,9 @@
 
 ## **Here there be Dragons(IOI Training Camp, 2012)**
 
-Since We can’t go with greedy strategy there can be various counter examples. So we will use dynamic programming.
+Since We can’t go with a greedy strategy there can be various counter examples. So we will use dynamic programming.
 
-Now we don’t know which dragon  to visit first, second, .. so on.
+Now we don’t know which dragon to visit first, second, .. so on.
 
 Because every change order will produce different ans. And we want the minimum one.
 
@@ -14,7 +14,7 @@ So we will compute values for each dragon if we finish the dragon j as ith ( i f
 [not recompute already computed things].
 
 
-So our dp consist of two states i, j
+So our dp consists of two states i, j
 
 
     Let dp[i][j] = minimum distance : if jth dragon is the ith dragon killed. 
@@ -33,16 +33,16 @@ So
     }
 
 
-Now we iteratively fill the dp array for i = 2 to k .
+Now we iteratively fill the dp array for i = 2 to k.
 
 
-Important point is the movement allowed : down, left and right. So no up motion is allowed and this restricts 
+The important point is the movement allowed: down, left and right. So no up motion is allowed and this restricts 
 
 that if we visit dragon j as ith dragon then we can’t visit any dragon which is up in the row from dragon j.
 
 
-In Fact if we analyze we can find that we need not to find dp[1][j] for all the dragon any in general any 
-dp[i][j] for all the dragon j because see you can’t make every dragon to be the first dragon. 
+In Fact, if we analyze we can find that we need not find dp[1][j] for all the dragons and in general any 
+dp[i][j] for all the dragon j because see you can’t make every dragon be the first dragon. 
 Like suppose if you have to kill more than 1 and if you start from the last dragon as the first dragon 
 to kill then you can never kill any other because you can’t take any up move.
 
@@ -60,7 +60,7 @@ d: Total dragon, k = total to kill.
 
 
 
-Because if you visit d-k+2 th dragon as the 1st then  you are left with k-2 dragon available and we have to kill still k-1 so not possible. So no need to compute unnecessary.
+Because if you visit d-k+2 th dragon as the 1st then  you are left with k-2 dragon available and we have to kill still k-1 so not possible. So no need to compute unnecessarily.
 
 
 For i = 2 to k 
@@ -80,18 +80,18 @@ For i = 2 to k
 
 
 
-See line 2. For each dragon j if it is the ith one to visit then we have to look at the dragon which are already visited and up in row (line 4 loop is iterating backward from j ) If we current dragon is the ith one then we have to search for the one which is the i-1th. So we can know the transaction in the dp. 
+See line 2. For each dragon j if it is the ith one to visit then we have to look at the dragon which is already visited and up in a row (line 4 loop is iterating backwards from j ) If we current dragon is the ith one then we have to search for the one which is the i-1th. So we can know the transaction in the dp. 
 
 
 To know the answers for dp[i][j] we need to look at all the dragons who are killed as the i-1 dragon. 
 
-So find the minimum .That’s what the line 4 to 7 is doing and we fill the temp_ans to dp[i][j].
+So find the minimum. That’s what the line 4 to 7 is doing and we fill the temp_ans to dp[i][j].
 
 
-And finally what is the answer ? We must have to kill k dragon
+And finally what is the answer? We must have to kill k dragon
 
 
-So we iterate from dragon no. k to last dragon if it is the last dragon to kill i.e kth. dp[k][i] i from k to d.
+So we iterate from dragon no. k to the last dragon if it is the last dragon to kill i.e kth. dp[k][i] i from k to d.
 
 
 
