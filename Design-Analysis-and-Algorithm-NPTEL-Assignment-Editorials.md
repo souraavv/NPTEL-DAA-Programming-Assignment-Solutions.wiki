@@ -6,4 +6,4 @@ Welcome to the NPTEL-DAA-Programming-Assignment-Solutions wiki!
 
 [Problem 2. Road Trip and Museums](https://github.com/souraavv/NPTEL-DAA-Programming-Assignment-Solutions/wiki/Problem-2.-Road-Trip-and-Museums)
 
-[Problem 3. Thirsty Toursit] (https://github.com/souraavv/NPTEL-DAA-Programming-Assignment-Solutions/wiki/Problem-3.--Thirsty-Tourist)
+[Problem 3. Thirsty Toursit](https://github.com/souraavv/NPTEL-DAA-Programming-Assignment-Solutions/wiki/Problem-3.--Thirsty-Tourist)
